@@ -1,0 +1,104 @@
+syntax = "proto3";
+
+option go_package = "github.com/hiderx/grpc_bookstore/proto";
+
+package bookstore;
+
+import "google/protobuf/empty.proto";
+import "google/api/annotations.proto";
+
+service BookStore {
+    rpc ListShelves (google.protobuf.Empty) returns (ListShelvesResponse) {
+        option (google.api.http) = {
+            get: "/v1/shelves"
+        };
+    }
+    rpc CreateShelf (CreateShelfRequest) returns (Shelf) {
+        option (google.api.http) = {
+            post: "/v1/shelves"
+            body: "shelf"
+        };
+    }
+    rpc GetShelf (GetShelfRequest) returns (Shelf) {
+        option (google.api.http) = {
+            get: "/v1/shelves/{id}"
+        };
+    }
+    rpc DeleteShelf (DeleteShelfRequest) returns (google.protobuf.Empty) {
+        option (google.api.http) = {
+            delete: "/v1/shelves/{id}"
+        };
+    }
+    rpc ListBooks (ListBooksRequest) returns (ListBooksResponse) {
+        option (google.api.http) = {
+            get: "/v1/shelves/{shelf_id}/books"
+        };
+    }
+    rpc CreateBook (CreateBookRequest) returns (Book) {
+        option (google.api.http) = {
+            post: "/v1/books"
+            body: "book"
+        };
+    }
+    rpc GetBook (GetBookRequest) returns (Book) {
+        option (google.api.http) = {
+            get: "/v1/books/{id}"
+        };
+    }
+    rpc DeleteBook (DeleteBookRequest) returns (google.protobuf.Empty) {
+        option (google.api.http) = {
+            delete: "/v1/books/{id}"
+        };
+    }
+}
+
+message ListShelvesResponse {
+    repeated Shelf shelves = 1;
+}
+
+message CreateShelfRequest {
+    Shelf shelf = 1;
+}
+
+message GetShelfRequest {
+    uint32 id = 1;
+}
+
+message DeleteShelfRequest {
+    uint32 id = 1;
+}
+
+message ListBooksRequest {
+    uint32 shelf_id = 1;
+    string page_token = 2;
+}
+
+message CreateBookRequest {
+    Book book = 1;
+}
+
+message GetBookRequest {
+    uint32 id = 1;
+}
+
+message DeleteBookRequest {
+    uint32 id = 1;
+}
+
+message ListBooksResponse {
+    repeated Book books = 1;
+    string next_page_token = 2;
+}
+
+message Shelf{
+    uint32 id = 1;
+    string theme = 2;
+    int64 size = 3;
+}
+
+message Book{
+    uint32 id = 1;
+    string title = 2;
+    string author = 3;
+    uint32 shelf_id = 4;
+}
